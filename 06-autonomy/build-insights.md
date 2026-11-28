@@ -6,16 +6,16 @@
 
 ## Friction
 
-_Where did the build fight you? (Loop stop conditions? Context budget? The validator? Bounds?)_
+I had a hard time following the written notes and the scratch-paper tasks across sessions.
 
 ## Learning
 
-_The two or three things you now understand about shipping agents that you didn't before the course._
+I mainly focused on processing the task rather than observing closely. I need to rerun the whole thing to sync and solidify my understanding. Start with one agent, and consider a sub-agent only when it is required.
 
 ## Aha moment
 
-_The single insight that changed how you'd design your next agent._
+It is hard to run something without knowing what I am doing. I learned to accept that as a fact.
 
 ## What you'd do differently
 
-_If you rebuilt Cortex from scratch, what changes?_
+I want to understand the steps and the outcome more closely before I build it.

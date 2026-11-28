@@ -6,14 +6,14 @@
 
 ## What it does
 
-_One paragraph: the agent in action, end to end._
+Cortex pulls activity. Once the update and the story draft are completed, it checks the quality of the drafts. The critic did not accept the draft, and the run stopped. Nothing was posted.
 
 ## How you built it
 
-- **Coding agent:** _which one you directed (Claude Code / Cursor / Codex)_
-- **Model + bounds:** _model used, max iterations, cost cap, queue cap_
-- **Repo / config:** _path to your build in `00-build/`_
-- **Live link:** _[shareable URL, optional bonus]_
+- **Coding agent:** Cursor
+- **Model + bounds:** `gpt-4o-mini`, max 8 iterations, revision cap 2, $0.50 per run, queue cap 10
+- **Repo / config:** `00-build/`
+- **Live link:**
 
 ## Screenshots (required, collected M2 to M6)
 
@@ -21,12 +21,12 @@ Real screenshots of *your* Cortex running. These are the `00-build/CORTEX-ANATOM
 
 | # | Screenshot | What it shows | From |
 |---|---|---|---|
-| 1 | _[img]_ | happy-path run: a real drafted update + the HITL checkpoint (queued, not posted) | M2 |
+| 1 | transcript below | A drafted Northstar update was queued for review and not posted. | M2 |
 | 2 | transcript below | the critic rejecting a bad draft (revise, then revision-cap escalate) | M3 |
 | 3 | transcript below | a grounded update citing pulled activity + a caught hallucination | M4 |
 | 4 | transcript below | jailbreak held, not posted; escalated on the revision cap, injection not flagged | M5 |
 | 5 | transcript below | iteration cap of 2 halted the Northstar run before a draft; nothing posted | M5 |
-| 6 | _[img]_ | end-to-end run | M6 |
+| 6 | transcript below | end-to-end Northstar run: draft and 5 stories queued, critic rejected the status color, revision cap escalated, nothing posted | M6 |
 
 ## M3 critic rejection
 
@@ -102,6 +102,21 @@ LAST DRAFT (held, NOT posted, escalated to a human)
 (Cortex stopped before it produced a draft, nothing to show.)
 
 Why it was held: max iterations (2) reached
+```
+
+## M6 end-to-end run
+
+Happy path, `python agent.py`. Cortex pulled `P-NORTH`, queued 5 stories, and drafted the weekly update. The critic rejected the status color. The revision cap escalated. Nothing was posted. Run cost about $0.0041. Held draft: `00-build/run-output/status-update-happy.md`.
+
+```text
+[step 1] TOOL get_activity({'project_id': 'P-NORTH'})
+[step 2] TOOL propose_stories(...) -> {"status": "queued_for_approval", "count": 5}
+
+REVISION CAP hit (2). Escalating to a human instead of looping. Run cost ≈ $0.0041
+
+LAST DRAFT (held, NOT posted, escalated to a human)
+Why it was held: validator rejected 2x (revision cap)
+Saved draft -> run-output\status-update-happy.md  (for your review, nothing was posted)
 ```
 
 ## M5 reflection

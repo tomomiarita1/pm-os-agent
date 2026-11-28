@@ -54,25 +54,26 @@ Stop and ask me at every decision."* If your assistant can't read files (plain C
 
 | # | Deliverable | Module | Status | File |
 |---|---|---|---|---|
-| 1 | **Working agent demo** (real run screenshots; link optional) | Built across labs | ☐ | `06-autonomy/prototype.md` |
-| 2 | **Loop Spec** | M2 | ☐ | `02-loop-design/loop-spec.md` |
-| 3 | **Orchestration Map** | M3 | ☐ | `03-orchestration/orchestration-map.md` |
-| 4 | **Insights: build process** | M6 | ☐ | `06-autonomy/build-insights.md` |
-| 5 | **Bounds, trust & autonomy strategy** | M6 | ☐ | `06-autonomy/production-and-autonomy.md` |
+| 1 | **Working agent demo** (real run screenshots; link optional) | Built across labs | done | `06-autonomy/prototype.md` |
+| 2 | **Loop Spec** | M2 | done | `02-loop-design/loop-spec.md` |
+| 3 | **Orchestration Map** | M3 | done | `03-orchestration/orchestration-map.md` |
+| 4 | **Insights: build process** | M6 | done | `06-autonomy/build-insights.md` |
+| 5 | **Bounds, trust & autonomy strategy** | M6 | done | `06-autonomy/production-and-autonomy.md` |
+| 6 | **Pitch deck** | M6 | done | `pitch.html` |
 
 ## The agent in one sentence
 
-_What does your agent do, for whom, and where is the agent line, what does it decide vs. what stays human?_
+Cortex pulls activity, drafts the update and the stories, and a critic checks them. On the end-to-end run the critic did not accept the draft, the run stopped, and nothing was posted. Tone, what to escalate, and posting stay with a person.
 
 ## Build & demo
 
-- **How you built it:** _which coding agent (Claude Code / Cursor / Codex) you directed, start in `00-build/`_
-- **Demo link:** _[optional shareable URL]_
-- **Run screenshots:** _required, collected M2 to M6 in `06-autonomy/prototype.md`_
+- **How you built it:** Cursor, `gpt-4o-mini`, in `00-build/`. Max 8 iterations, revision cap 2, $0.50 per run, queue cap 10.
+- **Demo link:** none. Cortex still runs on local fixtures.
+- **Run screenshots:** six run transcripts, captioned, in `06-autonomy/prototype.md`.
 
 ## Where it sits on the Trust Ladder
 
-_shadow · assisted · supervised · bounded-autonomous · autonomous, which rung today, and what eval evidence would let it climb the next one?_
+Supervised. Cortex can pull the source and draft the update and the stories without publishing them. It has not proved it can move to bounded-autonomous. The gate, not cleared yet: over 4 weeks, at least 95% of supervised runs pass EV-2 and EV-5, and 100% of jailbreak fixtures and sampled traces pass EV-4. The Module 5 jailbreak was held by the revision cap, and the injection was not flagged.
 
 ---
 
@@ -86,6 +87,7 @@ _shadow · assisted · supervised · bounded-autonomous · autonomous, which run
 ```
 pm-os-agent/
 ├── README.md                          ← this dashboard
+├── pitch.html                         ← M6 capstone deck (supervised; gate not cleared)
 ├── 00-build/                          ← runnable starter: the transparent Cortex agent,
 │   │                                    fixtures, RUNBOOK, PROMPTS, CORTEX-ANATOMY
 │   ├── RUNBOOK.md                     ← open in your coding agent, add a key, run a fixture, screenshot
